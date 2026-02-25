@@ -1,0 +1,31 @@
+---
+name: terraform-report
+description: Run tftest and security checks on terraform code
+author: me@tomasbasham.dev
+branding:
+  color: purple
+  icon: git-pull-request
+inputs:
+  module-directory:
+    description: |
+      Base directory for reported modules. This is used to determine the
+      relative paths of reported files in comments. Default is . (root of the
+      repository)
+    default: .
+runs:
+  using: composite
+  steps:
+  - name: Report results
+    uses: actions/github-script@v8
+    env:
+      MODULE_DIR: ${{ inputs.module-directory }}
+    with:
+      script: |
+        const path = require('path');
+
+        // Load the external script relative to the action.
+        const scriptPath = path.join('${{ github.action_path }}', 'report-results.js');
+        const script = require(scriptPath);
+
+        // Execute the script.
+        await script({ context, github, core });
