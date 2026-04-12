@@ -16,7 +16,7 @@ runs:
   using: composite
   steps:
   - name: Report results
-    uses: actions/github-script@v8
+    uses: actions/github-script@v9
     env:
       MODULE_DIR: ${{ inputs.module-directory }}
     with:
